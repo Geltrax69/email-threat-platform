@@ -1,0 +1,12 @@
+From: PayPal <service@paypal.com>
+Subject: Your receipt for order #12345
+Date: Mon, 2 Nov 2026 09:00:00 +0000
+Message-ID: <legit-sample-001@paypal.com>
+Authentication-Results: mx.receiver.example; spf=pass smtp.mailfrom=paypal.com; dkim=pass; dmarc=pass
+Received: from mx.receiver.example ([10.0.0.2]) by mail.receiver.example with ESMTP; Mon, 2 Nov 2026 09:01:00 +0000
+Received: from mail.paypal.com ([66.211.170.66]) by mx.receiver.example with ESMTP; Mon, 2 Nov 2026 09:00:30 +0000
+Content-Type: text/plain; charset="UTF-8"
+
+Thanks for your payment of $25.00.
+
+View your receipt: https://www.paypal.com/receipt/12345

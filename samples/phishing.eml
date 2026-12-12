@@ -1,0 +1,28 @@
+From: "PayPal Support" <support@paypa1.example>
+Reply-To: help@evil.example
+Subject: URGENT: Your account will be suspended within 24 hours
+Date: Mon, 2 Nov 2026 10:15:00 +0000
+Message-ID: <phish-sample-001@paypa1.example>
+Authentication-Results: mx.receiver.example; spf=fail smtp.mailfrom=paypa1.example; dkim=fail; dmarc=fail
+Received: from mx.receiver.example ([10.0.0.2]) by mail.receiver.example with ESMTP; Mon, 2 Nov 2026 10:16:00 +0000
+Received: from paypa1.example ([45.148.10.12]) by mx.receiver.example with ESMTP; Mon, 2 Nov 2026 10:15:30 +0000
+Content-Type: multipart/alternative; boundary="BOUNDARY"
+
+--BOUNDARY
+Content-Type: text/plain; charset="UTF-8"
+
+Dear customer,
+
+Verify your account immediately or your account will be suspended within 24 hours.
+Enter your password on the page linked below to restore access.
+
+Click here: https://bit.ly/sample-phish
+
+--BOUNDARY
+Content-Type: text/html; charset="UTF-8"
+
+<html><body>
+<p>Verify your account immediately.</p>
+<p><a href="https://evil.example/login">paypal.com/verify</a></p>
+</body></html>
+--BOUNDARY--
