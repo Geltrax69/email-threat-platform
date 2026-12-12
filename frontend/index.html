@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Threat Platform — AI-powered detection, geolocation & forensics</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>🛡️ Email Threat Platform</h1>
+    <p>AI-powered email threat detection · geolocation · forensic intelligence — all analysis runs locally on the server, URLs are never fetched or made clickable.</p>
+  </div>
+  <span id="health" class="muted">Checking server…</span>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Submit an email</h2>
+    <p class="muted">Upload a .eml file, paste raw email text (headers + body), or load a sample.</p>
+    <input type="file" id="file" accept=".eml,.txt">
+    <textarea id="raw" placeholder="Paste raw .eml here…"></textarea>
+    <div class="row">
+      <button id="analyze">Analyze email</button>
+      <button id="samplePhish" class="secondary" type="button">Load phishing sample</button>
+      <button id="sampleLegit" class="secondary" type="button">Load legit sample</button>
+      <button id="clear" class="secondary" type="button">Clear</button>
+    </div>
+    <div id="error" class="error hidden"></div>
+  </section>
+
+  <section id="results" class="hidden">
+    <div class="card">
+      <h2>2. Verdict</h2>
+      <p><span id="verdict" class="badge"></span> <span id="caseId" class="mono muted"></span></p>
+      <div id="scorebar" class="scorebar"><div></div></div>
+      <p id="scoreText"></p>
+      <p id="doNotOpen" class="hidden"><strong>⛔ DO NOT click links, reply, or open attachments in this email.</strong></p>
+      <p id="senderLine" class="mono"></p>
+      <p id="authLine" class="mono muted"></p>
+      <h3>Why — explainable reasons</h3>
+      <ul id="reasons"></ul>
+      <h3>Recommendations</h3>
+      <ul id="recs"></ul>
+      <div class="row">
+        <button id="dlJson" class="secondary" type="button">Download report (JSON)</button>
+        <button id="dlMd" class="secondary" type="button">Download report (Markdown)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Geolocation — where did it come from?</h2>
+      <p class="muted">Hops are from Received headers, oldest first. Private/reserved hops are labelled, not mapped to a fake country. Click a coordinate to open it on OpenStreetMap.</p>
+      <table>
+        <thead><tr><th>#</th><th>From → By</th><th>IP</th><th>Location</th><th>Date</th></tr></thead>
+        <tbody id="timeline"></tbody>
+      </table>
+      <p id="originLine"></p>
+    </div>
+
+    <div class="card">
+      <h2>4. Forensic intelligence — indicators (IOCs)</h2>
+      <table>
+        <thead><tr><th>Type</th><th>Value (text only, not a link)</th><th>Source</th></tr></thead>
+        <tbody id="iocs"></tbody>
+      </table>
+      <h3>Evidence chain</h3>
+      <pre id="chain"></pre>
+      <h3>Links found in the email (text only)</h3>
+      <ul id="links"></ul>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

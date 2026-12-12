@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #0f1420; color: #e8eaf0; }
+header { padding: 20px 28px; border-bottom: 1px solid #2a3245; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+h1 { margin: 0; font-size: 22px; }
+header p { margin: 4px 0 0; color: #9aa3b5; font-size: 14px; }
+main { max-width: 1080px; margin: 0 auto; padding: 20px 28px 40px; }
+.card { background: #1a2233; border: 1px solid #2a3245; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.card h2 { margin: 0 0 12px; font-size: 17px; }
+textarea { width: 100%; min-height: 180px; background: #0f1420; color: #e8eaf0; border: 1px solid #2a3245; border-radius: 8px; padding: 12px; font-family: ui-monospace, monospace; font-size: 13px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+button { border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; background: #2457e7; color: #fff; font-size: 14px; }
+button.secondary { background: #2a3245; color: #e8eaf0; }
+button:disabled { opacity: .5; }
+input[type=file] { color: #9aa3b5; }
+.badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 700; }
+.badge.HIGH { background: #b3261e; color: #fff; }
+.badge.SUSPICIOUS { background: #b06000; color: #fff; }
+.badge.SAFE { background: #1a7f37; color: #fff; }
+.scorebar { height: 12px; background: #2a3245; border-radius: 999px; overflow: hidden; margin: 10px 0; }
+.scorebar > div { height: 100%; background: #b3261e; }
+.scorebar.safe > div { background: #1a7f37; }
+.scorebar.suspicious > div { background: #e8a100; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #2a3245; vertical-align: top; word-break: break-word; }
+.mono { font-family: ui-monospace, monospace; font-size: 12px; }
+.muted { color: #9aa3b5; font-size: 13px; }
+.timeline { border-left: 2px solid #2a3245; margin-left: 8px; padding-left: 16px; }
+.timeline div { margin-bottom: 12px; }
+.hidden { display: none; }
+.error { background: #3d1a18; border: 1px solid #b3261e; padding: 12px; border-radius: 8px; }
+pre { white-space: pre-wrap; word-break: break-word; background: #0f1420; padding: 12px; border-radius: 8px; font-size: 12px; }
+a { color: #8ab4f8; }
