@@ -1,5 +1,7 @@
 # Email Threat Platform
 
+[![CI](https://github.com/Geltrax69/email-threat-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Geltrax69/email-threat-platform/actions/workflows/ci.yml)
+
 **Explainable email threat detection, `Received`-header geolocation, and
 forensic reporting — in one local tool with zero dependencies.**
 
@@ -13,6 +15,21 @@ Paste or upload a `.eml` file and get, in one report:
    timeline, deduplicated indicators of compromise (IPs, domains, URLs,
    file hashes), and a hash-linked evidence chain, downloadable as JSON
    or Markdown.
+
+## Screenshots
+
+Real captures of the running dashboard (offline geolocation mode) using
+only the bundled synthetic samples:
+
+![Dashboard — submit an email](docs/screenshots/dashboard.png)
+
+| Phishing sample — HIGH 99.7 | Legit sample — SAFE 10.0 |
+| --- | --- |
+| ![Phishing sample result: HIGH verdict with explainable reasons, geolocation hops and IOCs](docs/screenshots/phishing-result.png) | ![Legit sample result: SAFE verdict with no strong threat signals](docs/screenshots/legit-result.png) |
+
+The Markdown forensic report for the phishing sample is committed as
+[`docs/sample-report.md`](docs/sample-report.md) — exactly what the
+**Download report (Markdown)** button produces.
 
 ## Run it
 
@@ -114,6 +131,8 @@ backend/engine/
 frontend/                  dashboard (index.html, app.js, styles.css)
 samples/                   phishing.eml (HIGH, 99.7) and legit.eml (SAFE, 10.0)
 tests/test_engine.py       10 unit tests, no network, no dependencies
+docs/screenshots/          dashboard captures (synthetic samples only)
+docs/sample-report.md      sample forensic report for samples/phishing.eml
 run.sh                     start script
 ```
 
